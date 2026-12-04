@@ -2,6 +2,7 @@ import {
   GRADEBOOK_CHALLENGE_IDS,
   SCORE_RANGE_CHALLENGE_IDS,
   DYNAMIC_RECORDS_CHALLENGE_IDS,
+  RECORD_ERASE_CHALLENGE_IDS,
   RECORD_FILE_CHALLENGE_IDS,
   SCORE_FILE_CHALLENGE_IDS,
   INTEGER_PARSING_CHALLENGE_IDS,
@@ -93,6 +94,7 @@ export const LESSON_IDS = [
   'projects-gradebook',
   'projects-score-range',
   'projects-dynamic-records',
+  'projects-record-erase',
 ] as const
 
 export type LessonId = (typeof LESSON_IDS)[number]
@@ -688,6 +690,15 @@ const lessons: readonly LessonDefinition[] = [
     status: 'available', path: '/learn/projects/dynamic-records', estimatedMinutes: 35,
     prerequisiteLessonIds: ['projects-gradebook', 'memory-reallocation', 'memory-ownership'],
     requiredChallengeIds: DYNAMIC_RECORDS_CHALLENGE_IDS,
+  },
+  {
+    id: 'projects-record-erase', topicId: 'projects', moduleNumber: 10, lessonNumber: 4, order: 39,
+    title: '動態清單刪除與壓縮', englishTitle: 'Record Erasure & Capacity Compaction',
+    description: '整筆向左搬移以刪除紀錄，獨立追蹤有效筆數、容量縮小與失敗清理。',
+    concepts: ['刪除索引驗證', '整筆搬移與有效範圍', '縮小容量失敗保留', '空清單釋放'],
+    status: 'available', path: '/learn/projects/record-erase', estimatedMinutes: 35,
+    prerequisiteLessonIds: ['projects-dynamic-records'],
+    requiredChallengeIds: RECORD_ERASE_CHALLENGE_IDS,
   },
 ]
 

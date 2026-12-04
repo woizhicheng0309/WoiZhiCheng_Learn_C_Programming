@@ -122,6 +122,7 @@ describe('two-level course catalog', () => {
       'projects-gradebook',
       'projects-score-range',
       'projects-dynamic-records',
+      'projects-record-erase',
     ])
     expect(getLessonById('variables-basics')).toMatchObject({
       path: '/learn/variables/basics',
@@ -409,7 +410,7 @@ describe('two-level course catalog', () => {
   })
 
   it('adds the gradebook project after the required input, structures and search lessons', () => {
-    expect(getLessonsByTopicId('projects').map(lesson => lesson.id)).toEqual(['projects-gradebook', 'projects-score-range', 'projects-dynamic-records'])
+    expect(getLessonsByTopicId('projects').map(lesson => lesson.id)).toEqual(['projects-gradebook', 'projects-score-range', 'projects-dynamic-records', 'projects-record-erase'])
     expect(getLessonById('projects-gradebook')).toMatchObject({
       topicId: 'projects', moduleNumber: 10, lessonNumber: 1, order: 36,
       path: '/learn/projects/gradebook', status: 'available',
@@ -433,6 +434,15 @@ describe('two-level course catalog', () => {
       path: '/learn/projects/dynamic-records', status: 'available',
       prerequisiteLessonIds: ['projects-gradebook', 'memory-reallocation', 'memory-ownership'],
       requiredChallengeIds: ['dynamic-records-growth-count', 'dynamic-records-failure-preservation', 'dynamic-records-output-and-free'],
+    })
+  })
+
+  it('extends the dynamic list project with erasure and independent compaction', () => {
+    expect(getLessonById('projects-record-erase')).toMatchObject({
+      topicId: 'projects', moduleNumber: 10, lessonNumber: 4, order: 39,
+      path: '/learn/projects/record-erase', status: 'available',
+      prerequisiteLessonIds: ['projects-dynamic-records'],
+      requiredChallengeIds: ['record-erase-stable-shift', 'record-erase-shrink-failure', 'record-erase-empty-cleanup'],
     })
   })
 

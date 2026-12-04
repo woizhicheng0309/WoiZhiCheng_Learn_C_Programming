@@ -1,3 +1,4 @@
+import { DEFAULT_RECORD_ERASE_CONFIG, validateRecordEraseConfig, type RecordEraseConfig } from '../domain/recordEraseConfig'
 import { DEFAULT_DYNAMIC_RECORDS_CONFIG, validateDynamicRecordsConfig, type DynamicRecordsConfig } from '../domain/dynamicRecordsConfig'
 import { DEFAULT_SCORE_RANGE_CONFIG, validateScoreRangeConfig, type ScoreRangeConfig } from '../domain/scoreRangeConfig'
 import {
@@ -355,6 +356,7 @@ export function createDefaultSavedState(id: LessonId): JsonObject | null {
   if (id === 'files-score-statistics') return { ...DEFAULT_SCORE_FILE_CONFIG }
   if (id === 'files-record-filter') return { ...DEFAULT_RECORD_FILE_CONFIG }
   if (id === 'projects-gradebook') return { ...DEFAULT_GRADEBOOK_CONFIG }
+  if (id === 'projects-record-erase') return { ...DEFAULT_RECORD_ERASE_CONFIG }
   if (id === 'projects-dynamic-records') return { ...DEFAULT_DYNAMIC_RECORDS_CONFIG }
   if (id === 'projects-score-range') return { ...DEFAULT_SCORE_RANGE_CONFIG }
   return null
@@ -587,6 +589,11 @@ export function isSelectionSortSavedState(value: unknown): value is JsonObject &
   return validateSelectionSortConfig(value as SelectionSortConfig).length === 0
 }
 
+export function isRecordEraseSavedState(value: unknown): value is JsonObject & RecordEraseConfig {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return false
+  return validateRecordEraseConfig(value as RecordEraseConfig).length === 0
+}
+
 export function isDynamicRecordsSavedState(value: unknown): value is JsonObject & DynamicRecordsConfig {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return false
   return validateDynamicRecordsConfig(value as DynamicRecordsConfig).length === 0
@@ -732,6 +739,7 @@ export function isSavedStateForLesson(
   if (id === 'files-score-statistics') return isScoreFileSavedState(value)
   if (id === 'files-record-filter') return isRecordFileSavedState(value)
   if (id === 'projects-gradebook') return isGradebookSavedState(value)
+  if (id === 'projects-record-erase') return isRecordEraseSavedState(value)
   if (id === 'projects-dynamic-records') return isDynamicRecordsSavedState(value)
   if (id === 'projects-score-range') return isScoreRangeSavedState(value)
   return value === null

@@ -1,5 +1,11 @@
 // Stable challenge IDs shared by the course catalog and the lesson challenges.
 
+export const RECORD_ERASE_CHALLENGE_IDS = [
+  'record-erase-stable-shift',
+  'record-erase-shrink-failure',
+  'record-erase-empty-cleanup',
+] as const
+
 export const DYNAMIC_RECORDS_CHALLENGE_IDS = [
   'dynamic-records-growth-count',
   'dynamic-records-failure-preservation',

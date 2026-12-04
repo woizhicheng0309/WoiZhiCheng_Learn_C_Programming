@@ -183,7 +183,7 @@ export function DynamicRecordsProjectPage() {
       <p>來源中的 resize_records 是教學輔助函式，可在指定次數直接回傳 NULL。本模擬在其餘次數採用配置成功的路徑；實際執行 C 時，每一次 realloc 仍可能因環境資源不足而失敗。</p>
       <p>擴充前以 SIZE_MAX / sizeof 檢查元素上限，加倍前再檢查 limit / 2，避免容量與位元組數溢位。本課最多六筆，只展示這些防護，不以巨大配置進行實驗。</p>
       {count === 3 && <p role="status">你已完成動態容量紀錄管理。</p>}
-      <div><Link className="button button-secondary" to="/learn/projects/score-range">上一課：成績排序與區間查詢</Link><Link className="button button-primary" to="/learn">回到課程地圖</Link></div>
+      <div><Link className="button button-secondary" to="/learn/projects/score-range">上一課：成績排序與區間查詢</Link><Link className="button button-primary" to="/learn/projects/record-erase">下一課：動態清單刪除與壓縮</Link></div>
     </section>
   </div>
 }
