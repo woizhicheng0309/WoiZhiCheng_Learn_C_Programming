@@ -110,7 +110,7 @@ it('stores three independent challenges through keyboard tab navigation', () => 
   solve('7 2 4'); fireEvent.keyDown(screen.getByRole('tab', { name: /交錯操作的取出順序/ }), { key: 'ArrowRight' })
   solve('1 0 0 0'); fireEvent.keyDown(screen.getByRole('tab', { name: /零值與空堆疊/ }), { key: 'End' }); solve('1 2 3 4')
   expect(screen.getByLabelText('本單元學習進度')).toHaveTextContent('單元完成')
-  expect(getCourseProgress(loadProgress())).toMatchObject({ totalLessons: 45, totalChallenges: 135, completedChallenges: 3 })
+  expect(getCourseProgress(loadProgress())).toMatchObject({ totalLessons: 46, totalChallenges: 138, completedChallenges: 3 })
 })
 it('synchronizes cross-tab settings and clears progress without recreating storage', () => {
   renderLesson()

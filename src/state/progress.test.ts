@@ -821,9 +821,9 @@ describe('progress selectors', () => {
       .toBe('not-started')
     expect(getCourseProgress(progress)).toEqual({
       completedLessons: 2,
-      totalLessons: 45,
+      totalLessons: 46,
       completedChallenges: 6,
-      totalChallenges: 135,
+      totalChallenges: 138,
       percentage: 4,
     })
   })

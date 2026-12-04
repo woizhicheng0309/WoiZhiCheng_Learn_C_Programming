@@ -21,6 +21,18 @@ beforeEach(() => {
 })
 afterEach(() => vi.unstubAllGlobals())
 
+it('opens linked queues from the map and connects to linked stacks', async () => {
+  render(<ProgressProvider><MemoryRouter initialEntries={['/learn']}><App /></MemoryRouter></ProgressProvider>)
+  const group = await screen.findByRole('region', { name: '堆疊與佇列' })
+  fireEvent.click(within(group).getByRole('link', { name: /鏈結佇列：enqueue、dequeue 與首尾更新，未開始/ }))
+  const heading = await screen.findByRole('heading', { level: 1, name: /從 rear 加入、front 取出/ })
+  await waitFor(() => expect(heading).toHaveFocus())
+  expect(document.title).toContain('鏈結佇列：enqueue、dequeue 與首尾更新')
+  fireEvent.click(screen.getByRole('link', { name: '上一課：鏈結堆疊：push、pop 與空堆疊' }))
+  await screen.findByRole('heading', { level: 1, name: /從 top 加入與取出/ })
+  expect(screen.getByRole('link', { name: '下一課：鏈結佇列：enqueue、dequeue 與首尾更新' })).toHaveAttribute('href', '/learn/queues/linked')
+})
+
 it('opens linked stacks in the new topic and connects the previous lesson', async () => {
   render(<ProgressProvider><MemoryRouter initialEntries={['/learn']}><App /></MemoryRouter></ProgressProvider>)
   const group = await screen.findByRole('region', { name: '堆疊與佇列' })

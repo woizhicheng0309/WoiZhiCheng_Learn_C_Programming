@@ -124,7 +124,7 @@ it('saves each core challenge independently using keyboard tabs', () => {
   fireEvent.keyDown(screen.getByRole('tab', { name: /同分紀錄插在哪裡/ }), { key: 'ArrowRight' }); solve('1 3 2')
   fireEvent.keyDown(screen.getByRole('tab', { name: /擴充失敗後/ }), { key: 'End' }); solve('6 6 0')
   expect(screen.getByLabelText('本單元學習進度')).toHaveTextContent('單元完成')
-  expect(getCourseProgress(loadProgress())).toMatchObject({ totalLessons: 45, totalChallenges: 135, completedChallenges: 3 })
+  expect(getCourseProgress(loadProgress())).toMatchObject({ totalLessons: 46, totalChallenges: 138, completedChallenges: 3 })
 })
 
 it('synchronizes settings across tabs and clears answers and playback without recreating storage', () => {

@@ -181,3 +181,5 @@ export const LOOP_CONTROL_CHALLENGE_IDS = [
 ] as const
 
 export const LINKED_STACK_CHALLENGE_IDS = ['stack-lifo-order', 'stack-zero-and-empty', 'stack-pop-before-free'] as const
+
+export const LINKED_QUEUE_CHALLENGE_IDS = ['queue-fifo-order', 'queue-last-node-release', 'queue-empty-refill'] as const

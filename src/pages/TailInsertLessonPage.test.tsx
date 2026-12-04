@@ -150,7 +150,7 @@ it('stores independent core challenges with keyboard tab selection', () => {
   fireEvent.keyDown(screen.getByRole('tab', { name: /尾端插入的走訪順序/ }), { key: 'ArrowRight' }); solve('3 4')
   fireEvent.keyDown(screen.getByRole('tab', { name: /傳入哪兩個參數/ }), { key: 'End' }); solve('1 2 2')
   expect(screen.getByLabelText('本單元學習進度')).toHaveTextContent('單元完成')
-  expect(getCourseProgress(loadProgress())).toMatchObject({ totalLessons: 45, totalChallenges: 135, completedChallenges: 3 })
+  expect(getCourseProgress(loadProgress())).toMatchObject({ totalLessons: 46, totalChallenges: 138, completedChallenges: 3 })
 })
 
 it('synchronizes cross-tab settings and clears answers and playback without recreating storage', () => {

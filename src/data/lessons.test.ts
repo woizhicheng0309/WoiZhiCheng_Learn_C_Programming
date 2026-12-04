@@ -33,9 +33,14 @@ import { TRAVERSAL_CHALLENGE_IDS } from './traversalChallenges'
 import { STRING_POINTER_CHALLENGE_IDS } from './stringPointerChallenges'
 
 describe('two-level course catalog', () => {
+  it('extends stacks and queues with FIFO and endpoint-aware removal', () => {
+    expect(getLessonById('queues-linked')).toMatchObject({ order: 46, moduleNumber: 12, lessonNumber: 2,
+      path: '/learn/queues/linked', status: 'available', prerequisiteLessonIds: ['stacks-linked', 'linked-lists-tail-insert'],
+      requiredChallengeIds: ['queue-fifo-order', 'queue-last-node-release', 'queue-empty-refill'] })
+  })
   it('opens linked stacks with independent status and output-parameter challenges', () => {
     expect(getTopicById('stacks-and-queues')).toMatchObject({ order: 12, title: '堆疊與佇列' })
-    expect(getLessonsByTopicId('stacks-and-queues').map(lesson => lesson.id)).toEqual(['stacks-linked'])
+    expect(getLessonsByTopicId('stacks-and-queues').map(lesson => lesson.id)).toEqual(['stacks-linked', 'queues-linked'])
     expect(getLessonById('stacks-linked')).toMatchObject({ order: 45, moduleNumber: 12, lessonNumber: 1,
       path: '/learn/stacks/linked', status: 'available', prerequisiteLessonIds: ['linked-lists-removal', 'pointers-swap'],
       requiredChallengeIds: ['stack-lifo-order', 'stack-zero-and-empty', 'stack-pop-before-free'] })
@@ -138,6 +143,7 @@ describe('two-level course catalog', () => {
       'linked-lists-removal',
       'linked-lists-reverse',
       'stacks-linked',
+      'queues-linked',
     ])
     expect(getLessonById('variables-basics')).toMatchObject({
       path: '/learn/variables/basics',

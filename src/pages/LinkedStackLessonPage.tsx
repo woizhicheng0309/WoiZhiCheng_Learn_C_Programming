@@ -172,7 +172,7 @@ export function LinkedStackLessonPage() {
       <p>pop 在確認非空之後才讀取節點。先複製 value，再更新 top，最後 free；之後不再讀取已失效的 node。空堆疊回傳 0 且不修改輸出參數。</p>
       <p>設定的操作完成後，以相同的 pop 清理剩餘節點。清理階段一次函式呼叫視為一步；remaining 在清理前輸出，程式結束時所有節點都已釋放。</p>
       {count === 3 && <p role="status">你已完成鏈結堆疊。</p>}
-      <div><Link className="button button-secondary" to="/learn/linked-lists/reverse">上一課：鏈結串列的原地反轉</Link><Link className="button button-primary" to="/learn">回到課程地圖</Link></div>
+      <div><Link className="button button-secondary" to="/learn/linked-lists/reverse">上一課：鏈結串列的原地反轉</Link><Link className="button button-primary" to="/learn/queues/linked">下一課：鏈結佇列：enqueue、dequeue 與首尾更新</Link><Link className="button button-secondary" to="/learn">回到課程地圖</Link></div>
     </section>
   </div>
 }

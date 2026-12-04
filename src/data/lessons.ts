@@ -9,6 +9,7 @@ import {
   LIST_REMOVAL_CHALLENGE_IDS,
   LIST_REVERSE_CHALLENGE_IDS,
   LINKED_STACK_CHALLENGE_IDS,
+  LINKED_QUEUE_CHALLENGE_IDS,
   RECORD_FILE_CHALLENGE_IDS,
   SCORE_FILE_CHALLENGE_IDS,
   INTEGER_PARSING_CHALLENGE_IDS,
@@ -109,6 +110,7 @@ export const LESSON_IDS = [
   'linked-lists-removal',
   'linked-lists-reverse',
   'stacks-linked',
+  'queues-linked',
 ] as const
 
 export type LessonId = (typeof LESSON_IDS)[number]
@@ -767,6 +769,14 @@ const lessons: readonly LessonDefinition[] = [
     path: '/learn/stacks/linked', estimatedMinutes: 30,
     prerequisiteLessonIds: ['linked-lists-removal', 'pointers-swap'], requiredChallengeIds: LINKED_STACK_CHALLENGE_IDS,
   },
+  {
+    id: 'queues-linked', topicId: 'stacks-and-queues', moduleNumber: 12, lessonNumber: 2, order: 46,
+    title: '鏈結佇列：enqueue、dequeue 與首尾更新', englishTitle: 'Linked Queue: Enqueue, Dequeue & Endpoints',
+    description: '從尾端加入、前端取出，追蹤先進先出、取空後首尾清除與再次加入。',
+    concepts: ['FIFO', 'Queue 結構指標', '首尾連結更新', '空佇列與節點釋放'], status: 'available',
+    path: '/learn/queues/linked', estimatedMinutes: 30,
+    prerequisiteLessonIds: ['stacks-linked', 'linked-lists-tail-insert'], requiredChallengeIds: LINKED_QUEUE_CHALLENGE_IDS,
+  },
 ]
 
 const topicMetadata: ReadonlyArray<Omit<TopicDefinition, 'lessons'>> = [
@@ -843,7 +853,7 @@ const topicMetadata: ReadonlyArray<Omit<TopicDefinition, 'lessons'>> = [
   },
   {
     id: 'stacks-and-queues', order: 12, title: '堆疊與佇列', englishTitle: 'Stacks & Queues',
-    description: '從鏈結堆疊開始，學習後進先出的操作介面、狀態回傳與資源清理。',
+    description: '比較鏈結堆疊與佇列的後進先出、先進先出、狀態回傳及首尾更新。',
   },
 ]
 
