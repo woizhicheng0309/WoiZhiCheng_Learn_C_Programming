@@ -25,6 +25,7 @@
 @import './styles/const-pointers.css';
 @import './styles/structures.css';
 @import './styles/allocation.css';
+@import './styles/linked-list.css';
 @import './styles/file-reading.css';
 @import './styles/integer-parsing.css';
 @import './styles/score-file.css';

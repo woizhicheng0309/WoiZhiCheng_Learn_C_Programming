@@ -54,6 +54,7 @@ const RecordFileLessonPage = lazy(() => import('./pages/RecordFileLessonPage').t
 
 const GradebookProjectPage = lazy(() => import('./pages/GradebookProjectPage').then(module => ({ default: module.GradebookProjectPage })))
 
+const LinkedListLessonPage = lazy(() => import('./pages/LinkedListLessonPage').then(module => ({ default: module.LinkedListLessonPage })))
 const SortedRecordsProjectPage = lazy(() => import('./pages/SortedRecordsProjectPage').then(module => ({ default: module.SortedRecordsProjectPage })))
 const RecordEraseProjectPage = lazy(() => import('./pages/RecordEraseProjectPage').then(module => ({ default: module.RecordEraseProjectPage })))
 const DynamicRecordsProjectPage = lazy(() => import('./pages/DynamicRecordsProjectPage').then(module => ({ default: module.DynamicRecordsProjectPage })))
@@ -108,6 +109,7 @@ export default function App() {
               <Route path="/learn/files/score-statistics" element={<ScoreFileLessonPage />} />
               <Route path="/learn/files/record-filter" element={<RecordFileLessonPage />} />
               <Route path="/learn/projects/gradebook" element={<GradebookProjectPage />} />
+              <Route path="/learn/linked-lists/traversal" element={<LinkedListLessonPage />} />
               <Route path="/learn/projects/sorted-records" element={<SortedRecordsProjectPage />} />
               <Route path="/learn/projects/record-erase" element={<RecordEraseProjectPage />} />
               <Route path="/learn/projects/dynamic-records" element={<DynamicRecordsProjectPage />} />

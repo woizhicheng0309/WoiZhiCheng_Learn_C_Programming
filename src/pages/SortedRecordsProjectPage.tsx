@@ -195,7 +195,7 @@ export function SortedRecordsProjectPage() {
       <p>插入搜尋最多回傳 used；這個位置可用來寫入，因為容量已先確認足夠。查詢邊界也可等於 used，但只有 i &lt; end 時才輸出，因此不會讀取尾端下一格。</p>
       <p>來源程式以教學輔助函式注入配置失敗，其餘配置在模擬中採用成功路徑。實際 C 執行時，每次 realloc 仍可能失敗。程式在加倍與位元組乘法前檢查上限，失敗時保留舊清單並完成部分查詢與清理。</p>
       {count === 3 && <p role="status">你已完成動態清單排序與區間查詢。</p>}
-      <div><Link className="button button-secondary" to="/learn/projects/record-erase">上一課：動態清單刪除與壓縮</Link><Link className="button button-primary" to="/learn">回到課程地圖</Link></div>
+      <div><Link className="button button-secondary" to="/learn/projects/record-erase">上一課：動態清單刪除與壓縮</Link><Link className="button button-primary" to="/learn/linked-lists/traversal">下一課：單向鏈結串列：節點與走訪</Link></div>
     </section>
   </div>
 }

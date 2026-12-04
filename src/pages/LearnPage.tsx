@@ -46,6 +46,7 @@ const topicIcons: Record<TopicId, LucideIcon> = {
   'dynamic-memory': Layers3,
   'files-and-input': Code2,
   projects: ListChecks,
+  'linked-lists': GitBranch,
 }
 
 const progressStatusLabels: Record<LessonProgressStatus, string> = {

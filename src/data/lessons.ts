@@ -4,6 +4,7 @@ import {
   DYNAMIC_RECORDS_CHALLENGE_IDS,
   RECORD_ERASE_CHALLENGE_IDS,
   SORTED_RECORDS_CHALLENGE_IDS,
+  LINKED_LIST_CHALLENGE_IDS,
   RECORD_FILE_CHALLENGE_IDS,
   SCORE_FILE_CHALLENGE_IDS,
   INTEGER_PARSING_CHALLENGE_IDS,
@@ -52,6 +53,7 @@ export const TOPIC_IDS = [
   'dynamic-memory',
   'files-and-input',
   'projects',
+  'linked-lists',
 ] as const
 
 export type TopicId = (typeof TOPIC_IDS)[number]
@@ -97,6 +99,7 @@ export const LESSON_IDS = [
   'projects-dynamic-records',
   'projects-record-erase',
   'projects-sorted-records',
+  'linked-lists-traversal',
 ] as const
 
 export type LessonId = (typeof LESSON_IDS)[number]
@@ -711,6 +714,15 @@ const lessons: readonly LessonDefinition[] = [
     prerequisiteLessonIds: ['projects-record-erase', 'projects-score-range'],
     requiredChallengeIds: SORTED_RECORDS_CHALLENGE_IDS,
   },
+  {
+    id: 'linked-lists-traversal', topicId: 'linked-lists', moduleNumber: 11, lessonNumber: 1, order: 41,
+    title: '單向鏈結串列：節點與走訪', englishTitle: 'Singly Linked Nodes & Traversal',
+    description: '逐節配置與前端串接，沿 next 走訪，並在停止或配置失敗後釋放整條串列。',
+    concepts: ['節點與 next 連結', '前端串接順序', '走訪指標與 NULL', '保存 next 再釋放'],
+    status: 'available', path: '/learn/linked-lists/traversal', estimatedMinutes: 35,
+    prerequisiteLessonIds: ['structures-pointers', 'memory-ownership'],
+    requiredChallengeIds: LINKED_LIST_CHALLENGE_IDS,
+  },
 ]
 
 const topicMetadata: ReadonlyArray<Omit<TopicDefinition, 'lessons'>> = [
@@ -780,6 +792,10 @@ const topicMetadata: ReadonlyArray<Omit<TopicDefinition, 'lessons'>> = [
   {
     id: 'projects', order: 10, title: '綜合練習', englishTitle: 'Capstone Projects',
     description: '把已學概念組成完整程式，練習驗證、追蹤與輸出。',
+  },
+  {
+    id: 'linked-lists', order: 11, title: '鏈結串列', englishTitle: 'Linked Lists',
+    description: '以獨立配置的節點與連結組織資料，追蹤走訪、修改與資源生命週期。',
   },
 ]
 

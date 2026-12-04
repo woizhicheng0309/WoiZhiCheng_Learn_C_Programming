@@ -45,6 +45,7 @@ describe('two-level course catalog', () => {
       'dynamic-memory',
       'files-and-input',
       'projects',
+      'linked-lists',
     ])
     expect(getLessonsByTopicId('variables').map((lesson) => lesson.id)).toEqual([
       'variables-basics',
@@ -124,6 +125,7 @@ describe('two-level course catalog', () => {
       'projects-dynamic-records',
       'projects-record-erase',
       'projects-sorted-records',
+      'linked-lists-traversal',
     ])
     expect(getLessonById('variables-basics')).toMatchObject({
       path: '/learn/variables/basics',
@@ -453,6 +455,17 @@ describe('two-level course catalog', () => {
       path: '/learn/projects/sorted-records', status: 'available',
       prerequisiteLessonIds: ['projects-record-erase', 'projects-score-range'],
       requiredChallengeIds: ['sorted-records-upper-insertion', 'sorted-records-partial-query', 'sorted-records-used-boundary'],
+    })
+  })
+
+  it('opens linked lists as a new topic with ownership and structure-pointer prerequisites', () => {
+    expect(getTopicById('linked-lists')).toMatchObject({ title: '鏈結串列', order: 11 })
+    expect(getLessonsByTopicId('linked-lists').map(lesson => lesson.id)).toEqual(['linked-lists-traversal'])
+    expect(getLessonById('linked-lists-traversal')).toMatchObject({
+      topicId: 'linked-lists', moduleNumber: 11, lessonNumber: 1, order: 41,
+      path: '/learn/linked-lists/traversal', status: 'available',
+      prerequisiteLessonIds: ['structures-pointers', 'memory-ownership'],
+      requiredChallengeIds: ['linked-list-front-order', 'linked-list-stop-summary', 'linked-list-save-before-free'],
     })
   })
 
