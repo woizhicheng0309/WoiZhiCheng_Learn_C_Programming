@@ -7,6 +7,7 @@ import {
   LINKED_LIST_CHALLENGE_IDS,
   TAIL_INSERT_CHALLENGE_IDS,
   LIST_REMOVAL_CHALLENGE_IDS,
+  LIST_REVERSE_CHALLENGE_IDS,
   RECORD_FILE_CHALLENGE_IDS,
   SCORE_FILE_CHALLENGE_IDS,
   INTEGER_PARSING_CHALLENGE_IDS,
@@ -104,6 +105,7 @@ export const LESSON_IDS = [
   'linked-lists-traversal',
   'linked-lists-tail-insert',
   'linked-lists-removal',
+  'linked-lists-reverse',
 ] as const
 
 export type LessonId = (typeof LESSON_IDS)[number]
@@ -744,6 +746,15 @@ const lessons: readonly LessonDefinition[] = [
     status: 'available', path: '/learn/linked-lists/removal', estimatedMinutes: 35,
     prerequisiteLessonIds: ['linked-lists-tail-insert'],
     requiredChallengeIds: LIST_REMOVAL_CHALLENGE_IDS,
+  },
+  {
+    id: 'linked-lists-reverse', topicId: 'linked-lists', moduleNumber: 11, lessonNumber: 4, order: 44,
+    title: '鏈結串列的原地反轉', englishTitle: 'In-place Linked List Reversal',
+    description: '保存 next 並逐節反轉連結，追蹤兩段流程與頭尾更新，驗證原節點的身分保持不變。',
+    concepts: ['兩段連結追蹤', '保存 next 再改寫', '原首節點成為新尾端', '原地反轉與節點身分'],
+    status: 'available', path: '/learn/linked-lists/reverse', estimatedMinutes: 35,
+    prerequisiteLessonIds: ['linked-lists-removal'],
+    requiredChallengeIds: LIST_REVERSE_CHALLENGE_IDS,
   },
 ]
 

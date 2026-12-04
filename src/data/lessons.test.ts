@@ -128,6 +128,7 @@ describe('two-level course catalog', () => {
       'linked-lists-traversal',
       'linked-lists-tail-insert',
       'linked-lists-removal',
+      'linked-lists-reverse',
     ])
     expect(getLessonById('variables-basics')).toMatchObject({
       path: '/learn/variables/basics',
@@ -462,7 +463,7 @@ describe('two-level course catalog', () => {
 
   it('opens linked lists as a new topic with ownership and structure-pointer prerequisites', () => {
     expect(getTopicById('linked-lists')).toMatchObject({ title: '鏈結串列', order: 11 })
-    expect(getLessonsByTopicId('linked-lists').map(lesson => lesson.id)).toEqual(['linked-lists-traversal', 'linked-lists-tail-insert', 'linked-lists-removal'])
+    expect(getLessonsByTopicId('linked-lists').map(lesson => lesson.id)).toEqual(['linked-lists-traversal', 'linked-lists-tail-insert', 'linked-lists-removal', 'linked-lists-reverse'])
     expect(getLessonById('linked-lists-traversal')).toMatchObject({
       topicId: 'linked-lists', moduleNumber: 11, lessonNumber: 1, order: 41,
       path: '/learn/linked-lists/traversal', status: 'available',
@@ -486,6 +487,15 @@ describe('two-level course catalog', () => {
       path: '/learn/linked-lists/removal', status: 'available',
       prerequisiteLessonIds: ['linked-lists-tail-insert'],
       requiredChallengeIds: ['list-removal-update-head', 'list-removal-update-tail', 'list-removal-unlink-before-free'],
+    })
+  })
+
+  it('adds identity-preserving in-place reversal after node removal', () => {
+    expect(getLessonById('linked-lists-reverse')).toMatchObject({
+      topicId: 'linked-lists', moduleNumber: 11, lessonNumber: 4, order: 44,
+      path: '/learn/linked-lists/reverse', status: 'available',
+      prerequisiteLessonIds: ['linked-lists-removal'],
+      requiredChallengeIds: ['list-reverse-preserve-next', 'list-reverse-first-iteration', 'list-reverse-endpoints'],
     })
   })
 

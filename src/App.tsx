@@ -54,6 +54,7 @@ const RecordFileLessonPage = lazy(() => import('./pages/RecordFileLessonPage').t
 
 const GradebookProjectPage = lazy(() => import('./pages/GradebookProjectPage').then(module => ({ default: module.GradebookProjectPage })))
 
+const ListReverseLessonPage = lazy(() => import('./pages/ListReverseLessonPage').then(module => ({ default: module.ListReverseLessonPage })))
 const ListRemovalLessonPage = lazy(() => import('./pages/ListRemovalLessonPage').then(module => ({ default: module.ListRemovalLessonPage })))
 const TailInsertLessonPage = lazy(() => import('./pages/TailInsertLessonPage').then(module => ({ default: module.TailInsertLessonPage })))
 const LinkedListLessonPage = lazy(() => import('./pages/LinkedListLessonPage').then(module => ({ default: module.LinkedListLessonPage })))
@@ -111,6 +112,7 @@ export default function App() {
               <Route path="/learn/files/score-statistics" element={<ScoreFileLessonPage />} />
               <Route path="/learn/files/record-filter" element={<RecordFileLessonPage />} />
               <Route path="/learn/projects/gradebook" element={<GradebookProjectPage />} />
+              <Route path="/learn/linked-lists/reverse" element={<ListReverseLessonPage />} />
               <Route path="/learn/linked-lists/removal" element={<ListRemovalLessonPage />} />
               <Route path="/learn/linked-lists/tail-insert" element={<TailInsertLessonPage />} />
               <Route path="/learn/linked-lists/traversal" element={<LinkedListLessonPage />} />

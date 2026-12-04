@@ -191,7 +191,7 @@ export function ListRemovalLessonPage() {
       <p>刪除首節點時改寫 head，刪除尾節點時改寫 tail；唯一節點刪除後兩者都為 NULL。已刪除節點不再參與後續走訪，也不會在最後清理時再次釋放。</p>
       <p>建構階段沿用上一課的配置失敗處理。教學輔助函式可注入失敗，其餘配置在模擬中採用成功路徑；實際 C 執行時 malloc 仍可能失敗。所有成功配置的節點最終都會在刪除或清理階段被釋放。</p>
       {count === 3 && <p role="status">你已完成鏈結串列的節點刪除。</p>}
-      <div><Link className="button button-secondary" to="/learn/linked-lists/tail-insert">上一課：鏈結串列的尾端插入</Link><Link className="button button-primary" to="/learn">回到課程地圖</Link></div>
+      <div><Link className="button button-secondary" to="/learn/linked-lists/tail-insert">上一課：鏈結串列的尾端插入</Link><Link className="button button-primary" to="/learn/linked-lists/reverse">下一課：鏈結串列的原地反轉</Link></div>
     </section>
   </div>
 }

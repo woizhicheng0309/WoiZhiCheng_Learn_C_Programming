@@ -1,5 +1,11 @@
 // Stable challenge IDs shared by the course catalog and the lesson challenges.
 
+export const LIST_REVERSE_CHALLENGE_IDS = [
+  'list-reverse-preserve-next',
+  'list-reverse-first-iteration',
+  'list-reverse-endpoints',
+] as const
+
 export const LIST_REMOVAL_CHALLENGE_IDS = [
   'list-removal-update-head',
   'list-removal-update-tail',
