@@ -1,5 +1,11 @@
 // Stable challenge IDs shared by the course catalog and the lesson challenges.
 
+export const TAIL_INSERT_CHALLENGE_IDS = [
+  'tail-insert-preserve-order',
+  'tail-insert-pointer-addresses',
+  'tail-insert-failure-links',
+] as const
+
 export const LINKED_LIST_CHALLENGE_IDS = [
   'linked-list-front-order',
   'linked-list-stop-summary',

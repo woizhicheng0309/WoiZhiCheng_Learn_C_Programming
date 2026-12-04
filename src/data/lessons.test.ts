@@ -126,6 +126,7 @@ describe('two-level course catalog', () => {
       'projects-record-erase',
       'projects-sorted-records',
       'linked-lists-traversal',
+      'linked-lists-tail-insert',
     ])
     expect(getLessonById('variables-basics')).toMatchObject({
       path: '/learn/variables/basics',
@@ -460,12 +461,21 @@ describe('two-level course catalog', () => {
 
   it('opens linked lists as a new topic with ownership and structure-pointer prerequisites', () => {
     expect(getTopicById('linked-lists')).toMatchObject({ title: '鏈結串列', order: 11 })
-    expect(getLessonsByTopicId('linked-lists').map(lesson => lesson.id)).toEqual(['linked-lists-traversal'])
+    expect(getLessonsByTopicId('linked-lists').map(lesson => lesson.id)).toEqual(['linked-lists-traversal', 'linked-lists-tail-insert'])
     expect(getLessonById('linked-lists-traversal')).toMatchObject({
       topicId: 'linked-lists', moduleNumber: 11, lessonNumber: 1, order: 41,
       path: '/learn/linked-lists/traversal', status: 'available',
       prerequisiteLessonIds: ['structures-pointers', 'memory-ownership'],
       requiredChallengeIds: ['linked-list-front-order', 'linked-list-stop-summary', 'linked-list-save-before-free'],
+    })
+  })
+
+  it('extends linked lists with tail insertion and pointer-variable parameters', () => {
+    expect(getLessonById('linked-lists-tail-insert')).toMatchObject({
+      topicId: 'linked-lists', moduleNumber: 11, lessonNumber: 2, order: 42,
+      path: '/learn/linked-lists/tail-insert', status: 'available',
+      prerequisiteLessonIds: ['linked-lists-traversal', 'pointers-swap'],
+      requiredChallengeIds: ['tail-insert-preserve-order', 'tail-insert-pointer-addresses', 'tail-insert-failure-links'],
     })
   })
 

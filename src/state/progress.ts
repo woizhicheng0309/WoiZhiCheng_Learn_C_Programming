@@ -1,3 +1,4 @@
+import { DEFAULT_TAIL_INSERT_CONFIG, validateTailInsertConfig, type TailInsertConfig } from '../domain/tailInsertConfig'
 import { DEFAULT_LINKED_LIST_CONFIG, validateLinkedListConfig, type LinkedListConfig } from '../domain/linkedListConfig'
 import { DEFAULT_SORTED_RECORDS_CONFIG, validateSortedRecordsConfig, type SortedRecordsConfig } from '../domain/sortedRecordsConfig'
 import { DEFAULT_RECORD_ERASE_CONFIG, validateRecordEraseConfig, type RecordEraseConfig } from '../domain/recordEraseConfig'
@@ -358,6 +359,7 @@ export function createDefaultSavedState(id: LessonId): JsonObject | null {
   if (id === 'files-score-statistics') return { ...DEFAULT_SCORE_FILE_CONFIG }
   if (id === 'files-record-filter') return { ...DEFAULT_RECORD_FILE_CONFIG }
   if (id === 'projects-gradebook') return { ...DEFAULT_GRADEBOOK_CONFIG }
+  if (id === 'linked-lists-tail-insert') return { ...DEFAULT_TAIL_INSERT_CONFIG }
   if (id === 'linked-lists-traversal') return { ...DEFAULT_LINKED_LIST_CONFIG }
   if (id === 'projects-sorted-records') return { ...DEFAULT_SORTED_RECORDS_CONFIG }
   if (id === 'projects-record-erase') return { ...DEFAULT_RECORD_ERASE_CONFIG }
@@ -593,6 +595,11 @@ export function isSelectionSortSavedState(value: unknown): value is JsonObject &
   return validateSelectionSortConfig(value as SelectionSortConfig).length === 0
 }
 
+export function isTailInsertSavedState(value: unknown): value is JsonObject & TailInsertConfig {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return false
+  return validateTailInsertConfig(value as TailInsertConfig).length === 0
+}
+
 export function isLinkedListSavedState(value: unknown): value is JsonObject & LinkedListConfig {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return false
   return validateLinkedListConfig(value as LinkedListConfig).length === 0
@@ -753,6 +760,7 @@ export function isSavedStateForLesson(
   if (id === 'files-score-statistics') return isScoreFileSavedState(value)
   if (id === 'files-record-filter') return isRecordFileSavedState(value)
   if (id === 'projects-gradebook') return isGradebookSavedState(value)
+  if (id === 'linked-lists-tail-insert') return isTailInsertSavedState(value)
   if (id === 'linked-lists-traversal') return isLinkedListSavedState(value)
   if (id === 'projects-sorted-records') return isSortedRecordsSavedState(value)
   if (id === 'projects-record-erase') return isRecordEraseSavedState(value)

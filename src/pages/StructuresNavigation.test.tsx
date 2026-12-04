@@ -246,3 +246,15 @@ it('opens the new linked-list topic and connects it to the completed projects', 
   await screen.findByRole('heading', { level: 1, name: /每筆插入都維持有序/ })
   expect(screen.getByRole('link', { name: '下一課：單向鏈結串列：節點與走訪' })).toHaveAttribute('href', '/learn/linked-lists/traversal')
 })
+
+it('opens tail insertion from the linked-list group and connects adjacent lessons', async () => {
+  render(<ProgressProvider><MemoryRouter initialEntries={['/learn']}><App /></MemoryRouter></ProgressProvider>)
+  const group = await screen.findByRole('region', { name: '鏈結串列' })
+  fireEvent.click(within(group).getByRole('link', { name: /鏈結串列的尾端插入，未開始/ }))
+  const heading = await screen.findByRole('heading', { level: 1, name: /把新節點接到尾端/ })
+  await waitFor(() => expect(heading).toHaveFocus())
+  expect(document.title).toContain('鏈結串列的尾端插入')
+  fireEvent.click(screen.getByRole('link', { name: '上一課：單向鏈結串列：節點與走訪' }))
+  await screen.findByRole('heading', { level: 1, name: /用 next 串起節點/ })
+  expect(screen.getByRole('link', { name: '下一課：鏈結串列的尾端插入' })).toHaveAttribute('href', '/learn/linked-lists/tail-insert')
+})

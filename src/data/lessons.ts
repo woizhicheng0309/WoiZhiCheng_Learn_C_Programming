@@ -5,6 +5,7 @@ import {
   RECORD_ERASE_CHALLENGE_IDS,
   SORTED_RECORDS_CHALLENGE_IDS,
   LINKED_LIST_CHALLENGE_IDS,
+  TAIL_INSERT_CHALLENGE_IDS,
   RECORD_FILE_CHALLENGE_IDS,
   SCORE_FILE_CHALLENGE_IDS,
   INTEGER_PARSING_CHALLENGE_IDS,
@@ -100,6 +101,7 @@ export const LESSON_IDS = [
   'projects-record-erase',
   'projects-sorted-records',
   'linked-lists-traversal',
+  'linked-lists-tail-insert',
 ] as const
 
 export type LessonId = (typeof LESSON_IDS)[number]
@@ -722,6 +724,15 @@ const lessons: readonly LessonDefinition[] = [
     status: 'available', path: '/learn/linked-lists/traversal', estimatedMinutes: 35,
     prerequisiteLessonIds: ['structures-pointers', 'memory-ownership'],
     requiredChallengeIds: LINKED_LIST_CHALLENGE_IDS,
+  },
+  {
+    id: 'linked-lists-tail-insert', topicId: 'linked-lists', moduleNumber: 11, lessonNumber: 2, order: 42,
+    title: '鏈結串列的尾端插入', englishTitle: 'Tail Insertion & Pointer Parameters',
+    description: '維持 head 與 tail，透過雙重指標參數更新呼叫端，並比較直接取尾與逐次尋尾。',
+    concepts: ['尾端串接順序', '空串列與尾指標', 'Node ** 參數', '配置失敗保留連結'],
+    status: 'available', path: '/learn/linked-lists/tail-insert', estimatedMinutes: 35,
+    prerequisiteLessonIds: ['linked-lists-traversal', 'pointers-swap'],
+    requiredChallengeIds: TAIL_INSERT_CHALLENGE_IDS,
   },
 ]
 

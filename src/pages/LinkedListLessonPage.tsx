@@ -186,7 +186,7 @@ export function LinkedListLessonPage() {
       <p>走訪不改動 head，因此提早停止後仍能從串列起點釋放全部節點。清理時先保存 head-&gt;next，再 free(head)，最後把 head 直接改寫為 next；原節點與原指標值都不再讀取。</p>
       <p>來源的 new_node 以教學輔助函式注入失敗，其餘配置在模擬中採用成功路徑。實際 C 執行時，每次 malloc 仍可能失敗。配置失敗後保留舊串列，並確保所有成功配置的節點都被釋放。</p>
       {count === 3 && <p role="status">你已完成單向鏈結串列的節點與走訪。</p>}
-      <div><Link className="button button-secondary" to="/learn/projects/sorted-records">上一課：動態清單排序與區間查詢</Link><Link className="button button-primary" to="/learn">回到課程地圖</Link></div>
+      <div><Link className="button button-secondary" to="/learn/projects/sorted-records">上一課：動態清單排序與區間查詢</Link><Link className="button button-primary" to="/learn/linked-lists/tail-insert">下一課：鏈結串列的尾端插入</Link></div>
     </section>
   </div>
 }
