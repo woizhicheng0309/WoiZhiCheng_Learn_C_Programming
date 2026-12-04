@@ -3,6 +3,7 @@ import {
   SCORE_RANGE_CHALLENGE_IDS,
   DYNAMIC_RECORDS_CHALLENGE_IDS,
   RECORD_ERASE_CHALLENGE_IDS,
+  SORTED_RECORDS_CHALLENGE_IDS,
   RECORD_FILE_CHALLENGE_IDS,
   SCORE_FILE_CHALLENGE_IDS,
   INTEGER_PARSING_CHALLENGE_IDS,
@@ -95,6 +96,7 @@ export const LESSON_IDS = [
   'projects-score-range',
   'projects-dynamic-records',
   'projects-record-erase',
+  'projects-sorted-records',
 ] as const
 
 export type LessonId = (typeof LESSON_IDS)[number]
@@ -699,6 +701,15 @@ const lessons: readonly LessonDefinition[] = [
     status: 'available', path: '/learn/projects/record-erase', estimatedMinutes: 35,
     prerequisiteLessonIds: ['projects-dynamic-records'],
     requiredChallengeIds: RECORD_ERASE_CHALLENGE_IDS,
+  },
+  {
+    id: 'projects-sorted-records', topicId: 'projects', moduleNumber: 10, lessonNumber: 5, order: 40,
+    title: '動態清單排序與區間查詢', englishTitle: 'Sorted Dynamic List & Range Queries',
+    description: '整合容量擴充、上界穩定插入與區間查詢，配置失敗後仍能查詢已接收資料。',
+    concepts: ['有序清單不變量', '上界穩定插入', '有效筆數與容量界線', '部分資料區間查詢'],
+    status: 'available', path: '/learn/projects/sorted-records', estimatedMinutes: 40,
+    prerequisiteLessonIds: ['projects-record-erase', 'projects-score-range'],
+    requiredChallengeIds: SORTED_RECORDS_CHALLENGE_IDS,
   },
 ]
 

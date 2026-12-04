@@ -62,7 +62,7 @@ it('completes only the three core challenges and restores the chosen data and qu
   submit('1 0')
   fireEvent.keyDown(screen.getByRole('tab', { name: /滿表時先檢查/ }), { key: 'End' })
   submit('2')
-  expect(getCourseProgress(loadProgress())).toMatchObject({ totalLessons: 39, totalChallenges: 117, completedChallenges: 3 })
+  expect(getCourseProgress(loadProgress())).toMatchObject({ totalLessons: 40, totalChallenges: 120, completedChallenges: 3 })
   view.unmount()
   renderLesson()
   expect(screen.getByRole('combobox', { name: '成績檔' })).toHaveValue('sparse')

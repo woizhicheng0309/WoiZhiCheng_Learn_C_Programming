@@ -181,7 +181,7 @@ export function RecordEraseProjectPage() {
       <p>空清單直接 free 並改寫為 NULL，避免零大小的 realloc。非空清單縮小成功後，先採用回傳指標，再更新容量；縮小失敗時，原區塊稍後仍需釋放。</p>
       <p>來源程式中的失敗注入僅供教學。模擬在其餘配置採用成功路徑；實際執行 C 時，malloc 與 realloc 仍可能因環境資源不足而失敗。初始配置前已檢查位元組數上限，縮小目標不超過原有容量。</p>
       {count === 3 && <p role="status">你已完成動態清單刪除與壓縮。</p>}
-      <div><Link className="button button-secondary" to="/learn/projects/dynamic-records">上一課：動態容量紀錄管理</Link><Link className="button button-primary" to="/learn">回到課程地圖</Link></div>
+      <div><Link className="button button-secondary" to="/learn/projects/dynamic-records">上一課：動態容量紀錄管理</Link><Link className="button button-primary" to="/learn/projects/sorted-records">下一課：動態清單排序與區間查詢</Link></div>
     </section>
   </div>
 }

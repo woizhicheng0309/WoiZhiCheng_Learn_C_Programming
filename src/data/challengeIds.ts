@@ -1,5 +1,11 @@
 // Stable challenge IDs shared by the course catalog and the lesson challenges.
 
+export const SORTED_RECORDS_CHALLENGE_IDS = [
+  'sorted-records-upper-insertion',
+  'sorted-records-partial-query',
+  'sorted-records-used-boundary',
+] as const
+
 export const RECORD_ERASE_CHALLENGE_IDS = [
   'record-erase-stable-shift',
   'record-erase-shrink-failure',

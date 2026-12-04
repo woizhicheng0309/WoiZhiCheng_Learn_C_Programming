@@ -222,3 +222,15 @@ it('opens record erasure from the map and connects adjacent dynamic list lessons
   await screen.findByRole('heading', { level: 1, name: /紀錄逐筆加入/ })
   expect(screen.getByRole('link', { name: '下一課：動態清單刪除與壓縮' })).toHaveAttribute('href', '/learn/projects/record-erase')
 })
+
+it('opens sorted dynamic lists from the map and links back to erasure', async () => {
+  render(<ProgressProvider><MemoryRouter initialEntries={['/learn']}><App /></MemoryRouter></ProgressProvider>)
+  const group = await screen.findByRole('region', { name: '綜合練習' })
+  fireEvent.click(within(group).getByRole('link', { name: /動態清單排序與區間查詢，未開始/ }))
+  const heading = await screen.findByRole('heading', { level: 1, name: /每筆插入都維持有序/ })
+  await waitFor(() => expect(heading).toHaveFocus())
+  expect(document.title).toContain('動態清單排序與區間查詢')
+  fireEvent.click(screen.getByRole('link', { name: '上一課：動態清單刪除與壓縮' }))
+  await screen.findByRole('heading', { level: 1, name: /刪除一筆紀錄/ })
+  expect(screen.getByRole('link', { name: '下一課：動態清單排序與區間查詢' })).toHaveAttribute('href', '/learn/projects/sorted-records')
+})
