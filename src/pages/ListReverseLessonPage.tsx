@@ -211,7 +211,7 @@ export function ListReverseLessonPage() {
       <p>每輪只使用固定數目的區域指標，不配置新節點。非空串列的原首節點成為新尾端；空串列維持兩端 NULL，唯一節點的 next 仍為 NULL。</p>
       <p>建構沿用配置失敗處理。教學輔助函式可注入失敗，其餘配置在模擬中採用成功路徑；實際 C 中 malloc 仍可能失敗。全部反轉與輸出完成後，再逐節釋放所有成功配置的節點。</p>
       {count === 3 && <p role="status">你已完成鏈結串列的原地反轉。</p>}
-      <div><Link className="button button-secondary" to="/learn/linked-lists/removal">上一課：鏈結串列的節點刪除</Link><Link className="button button-primary" to="/learn">回到課程地圖</Link></div>
+      <div><Link className="button button-secondary" to="/learn/linked-lists/removal">上一課：鏈結串列的節點刪除</Link><Link className="button button-primary" to="/learn/stacks/linked">下一課：鏈結堆疊：push、pop 與空堆疊</Link><Link className="button button-secondary" to="/learn">回到課程地圖</Link></div>
     </section>
   </div>
 }

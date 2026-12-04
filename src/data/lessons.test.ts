@@ -33,6 +33,13 @@ import { TRAVERSAL_CHALLENGE_IDS } from './traversalChallenges'
 import { STRING_POINTER_CHALLENGE_IDS } from './stringPointerChallenges'
 
 describe('two-level course catalog', () => {
+  it('opens linked stacks with independent status and output-parameter challenges', () => {
+    expect(getTopicById('stacks-and-queues')).toMatchObject({ order: 12, title: '堆疊與佇列' })
+    expect(getLessonsByTopicId('stacks-and-queues').map(lesson => lesson.id)).toEqual(['stacks-linked'])
+    expect(getLessonById('stacks-linked')).toMatchObject({ order: 45, moduleNumber: 12, lessonNumber: 1,
+      path: '/learn/stacks/linked', status: 'available', prerequisiteLessonIds: ['linked-lists-removal', 'pointers-swap'],
+      requiredChallengeIds: ['stack-lifo-order', 'stack-zero-and-empty', 'stack-pop-before-free'] })
+  })
   it('orders topics and nests lessons under their owner', () => {
     expect(COURSE_TOPICS.map((topic) => topic.id)).toEqual([
       'variables',
@@ -46,6 +53,7 @@ describe('two-level course catalog', () => {
       'files-and-input',
       'projects',
       'linked-lists',
+      'stacks-and-queues',
     ])
     expect(getLessonsByTopicId('variables').map((lesson) => lesson.id)).toEqual([
       'variables-basics',
@@ -129,6 +137,7 @@ describe('two-level course catalog', () => {
       'linked-lists-tail-insert',
       'linked-lists-removal',
       'linked-lists-reverse',
+      'stacks-linked',
     ])
     expect(getLessonById('variables-basics')).toMatchObject({
       path: '/learn/variables/basics',

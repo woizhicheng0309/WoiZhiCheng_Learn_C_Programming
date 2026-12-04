@@ -179,3 +179,5 @@ export const LOOP_CONTROL_CHALLENGE_IDS = [
   'predict-continue-sum',
   'identify-continue-update',
 ] as const
+
+export const LINKED_STACK_CHALLENGE_IDS = ['stack-lifo-order', 'stack-zero-and-empty', 'stack-pop-before-free'] as const

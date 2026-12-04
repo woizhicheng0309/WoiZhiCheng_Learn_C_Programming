@@ -47,6 +47,7 @@ const topicIcons: Record<TopicId, LucideIcon> = {
   'files-and-input': Code2,
   projects: ListChecks,
   'linked-lists': GitBranch,
+  'stacks-and-queues': Layers3,
 }
 
 const progressStatusLabels: Record<LessonProgressStatus, string> = {

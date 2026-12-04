@@ -8,6 +8,7 @@ import {
   TAIL_INSERT_CHALLENGE_IDS,
   LIST_REMOVAL_CHALLENGE_IDS,
   LIST_REVERSE_CHALLENGE_IDS,
+  LINKED_STACK_CHALLENGE_IDS,
   RECORD_FILE_CHALLENGE_IDS,
   SCORE_FILE_CHALLENGE_IDS,
   INTEGER_PARSING_CHALLENGE_IDS,
@@ -57,6 +58,7 @@ export const TOPIC_IDS = [
   'files-and-input',
   'projects',
   'linked-lists',
+  'stacks-and-queues',
 ] as const
 
 export type TopicId = (typeof TOPIC_IDS)[number]
@@ -106,6 +108,7 @@ export const LESSON_IDS = [
   'linked-lists-tail-insert',
   'linked-lists-removal',
   'linked-lists-reverse',
+  'stacks-linked',
 ] as const
 
 export type LessonId = (typeof LESSON_IDS)[number]
@@ -756,6 +759,14 @@ const lessons: readonly LessonDefinition[] = [
     prerequisiteLessonIds: ['linked-lists-removal'],
     requiredChallengeIds: LIST_REVERSE_CHALLENGE_IDS,
   },
+  {
+    id: 'stacks-linked', topicId: 'stacks-and-queues', moduleNumber: 12, lessonNumber: 1, order: 45,
+    title: '鏈結堆疊：push、pop 與空堆疊', englishTitle: 'Linked Stack: Push, Pop & Empty State',
+    description: '交錯操作鏈結節點，追蹤後進先出、輸出參數、空堆疊與配置失敗後的清理。',
+    concepts: ['LIFO', '頂端加入與取出', '狀態與輸出參數', '節點生命週期'], status: 'available',
+    path: '/learn/stacks/linked', estimatedMinutes: 30,
+    prerequisiteLessonIds: ['linked-lists-removal', 'pointers-swap'], requiredChallengeIds: LINKED_STACK_CHALLENGE_IDS,
+  },
 ]
 
 const topicMetadata: ReadonlyArray<Omit<TopicDefinition, 'lessons'>> = [
@@ -829,6 +840,10 @@ const topicMetadata: ReadonlyArray<Omit<TopicDefinition, 'lessons'>> = [
   {
     id: 'linked-lists', order: 11, title: '鏈結串列', englishTitle: 'Linked Lists',
     description: '以獨立配置的節點與連結組織資料，追蹤走訪、修改與資源生命週期。',
+  },
+  {
+    id: 'stacks-and-queues', order: 12, title: '堆疊與佇列', englishTitle: 'Stacks & Queues',
+    description: '從鏈結堆疊開始，學習後進先出的操作介面、狀態回傳與資源清理。',
   },
 ]
 

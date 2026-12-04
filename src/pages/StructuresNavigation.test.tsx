@@ -21,6 +21,18 @@ beforeEach(() => {
 })
 afterEach(() => vi.unstubAllGlobals())
 
+it('opens linked stacks in the new topic and connects the previous lesson', async () => {
+  render(<ProgressProvider><MemoryRouter initialEntries={['/learn']}><App /></MemoryRouter></ProgressProvider>)
+  const group = await screen.findByRole('region', { name: '堆疊與佇列' })
+  fireEvent.click(within(group).getByRole('link', { name: /鏈結堆疊：push、pop 與空堆疊，未開始/ }))
+  const heading = await screen.findByRole('heading', { level: 1, name: /從 top 加入與取出/ })
+  await waitFor(() => expect(heading).toHaveFocus())
+  expect(document.title).toContain('鏈結堆疊：push、pop 與空堆疊')
+  fireEvent.click(screen.getByRole('link', { name: '上一課：鏈結串列的原地反轉' }))
+  await screen.findByRole('heading', { level: 1, name: /保留每個節點/ })
+  expect(screen.getByRole('link', { name: '下一課：鏈結堆疊：push、pop 與空堆疊' })).toHaveAttribute('href', '/learn/stacks/linked')
+})
+
 it('opens integer parsing from the map and connects it to character input', async () => {
   render(<ProgressProvider><MemoryRouter initialEntries={['/learn']}><App /></MemoryRouter></ProgressProvider>)
   const group = await screen.findByRole('region', { name: '檔案與文字輸入' })
@@ -48,8 +60,8 @@ it('opens score statistics from the map and connects it to integer parsing', asy
 it('shows all available topics on the home ribbon with a dynamic column count', () => {
   render(<ProgressProvider><MemoryRouter><HomePage /></MemoryRouter></ProgressProvider>)
   const ribbon = document.querySelector<HTMLElement>('.topic-ribbon')!
-  expect(ribbon.querySelectorAll('.topic-pill')).toHaveLength(11)
-  expect(ribbon.style.getPropertyValue('--topic-count')).toBe('11')
+  expect(ribbon.querySelectorAll('.topic-pill')).toHaveLength(12)
+  expect(ribbon.style.getPropertyValue('--topic-count')).toBe('12')
   expect(within(ribbon).getByText('結構與自訂型別').closest('.topic-pill')).toHaveTextContent('現在開放')
   expect(within(ribbon).getByText('動態記憶體').closest('.topic-pill')).toHaveTextContent('現在開放')
   expect(within(ribbon).getByText('檔案與文字輸入').closest('.topic-pill')).toHaveTextContent('現在開放')
@@ -58,7 +70,7 @@ it('shows all available topics on the home ribbon with a dynamic column count', 
 it('opens the new chapter from its course-map group and focuses the loaded lesson heading', async () => {
   render(<ProgressProvider><MemoryRouter initialEntries={['/learn']}><App /></MemoryRouter></ProgressProvider>)
   const group = await screen.findByRole('region', { name: '結構與自訂型別' })
-  expect(screen.getByText('11 CORE TOPICS')).toBeInTheDocument()
+  expect(screen.getByText('12 CORE TOPICS')).toBeInTheDocument()
   const link = within(group).getByRole('link', { name: /結構與成員存取，未開始/ })
   expect(link).toHaveAttribute('href', '/learn/structures/basics')
   fireEvent.click(link)
