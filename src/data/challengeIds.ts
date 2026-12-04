@@ -1,5 +1,11 @@
 // Stable challenge IDs shared by the course catalog and the lesson challenges.
 
+export const LIST_REMOVAL_CHALLENGE_IDS = [
+  'list-removal-update-head',
+  'list-removal-update-tail',
+  'list-removal-unlink-before-free',
+] as const
+
 export const TAIL_INSERT_CHALLENGE_IDS = [
   'tail-insert-preserve-order',
   'tail-insert-pointer-addresses',

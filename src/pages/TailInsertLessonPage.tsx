@@ -199,7 +199,7 @@ export function TailInsertLessonPage() {
       <p>兩種策略都使用尾端串接並更新 tail。核心策略直接取用已維持的 tail；選做策略每次沿 head 尋尾，會增加 next 的取值次數。</p>
       <p>配置失敗先回傳，不改寫既有串列。清理前清空 cur 與 tail，再從 head 保存 next、釋放並前進。教學輔助函式可注入失敗；實際 C 中每次 malloc 仍可能因資源不足而失敗。</p>
       {count === 3 && <p role="status">你已完成鏈結串列的尾端插入。</p>}
-      <div><Link className="button button-secondary" to="/learn/linked-lists/traversal">上一課：單向鏈結串列：節點與走訪</Link><Link className="button button-primary" to="/learn">回到課程地圖</Link></div>
+      <div><Link className="button button-secondary" to="/learn/linked-lists/traversal">上一課：單向鏈結串列：節點與走訪</Link><Link className="button button-primary" to="/learn/linked-lists/removal">下一課：鏈結串列的節點刪除</Link></div>
     </section>
   </div>
 }

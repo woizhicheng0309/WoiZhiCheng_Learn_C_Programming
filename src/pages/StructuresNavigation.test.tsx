@@ -258,3 +258,15 @@ it('opens tail insertion from the linked-list group and connects adjacent lesson
   await screen.findByRole('heading', { level: 1, name: /用 next 串起節點/ })
   expect(screen.getByRole('link', { name: '下一課：鏈結串列的尾端插入' })).toHaveAttribute('href', '/learn/linked-lists/tail-insert')
 })
+
+it('opens node removal from the map and connects it to tail insertion', async () => {
+  render(<ProgressProvider><MemoryRouter initialEntries={['/learn']}><App /></MemoryRouter></ProgressProvider>)
+  const group = await screen.findByRole('region', { name: '鏈結串列' })
+  fireEvent.click(within(group).getByRole('link', { name: /鏈結串列的節點刪除，未開始/ }))
+  const heading = await screen.findByRole('heading', { level: 1, name: /先接回連結/ })
+  await waitFor(() => expect(heading).toHaveFocus())
+  expect(document.title).toContain('鏈結串列的節點刪除')
+  fireEvent.click(screen.getByRole('link', { name: '上一課：鏈結串列的尾端插入' }))
+  await screen.findByRole('heading', { level: 1, name: /把新節點接到尾端/ })
+  expect(screen.getByRole('link', { name: '下一課：鏈結串列的節點刪除' })).toHaveAttribute('href', '/learn/linked-lists/removal')
+})

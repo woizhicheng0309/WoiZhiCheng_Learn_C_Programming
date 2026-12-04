@@ -6,6 +6,7 @@ import {
   SORTED_RECORDS_CHALLENGE_IDS,
   LINKED_LIST_CHALLENGE_IDS,
   TAIL_INSERT_CHALLENGE_IDS,
+  LIST_REMOVAL_CHALLENGE_IDS,
   RECORD_FILE_CHALLENGE_IDS,
   SCORE_FILE_CHALLENGE_IDS,
   INTEGER_PARSING_CHALLENGE_IDS,
@@ -102,6 +103,7 @@ export const LESSON_IDS = [
   'projects-sorted-records',
   'linked-lists-traversal',
   'linked-lists-tail-insert',
+  'linked-lists-removal',
 ] as const
 
 export type LessonId = (typeof LESSON_IDS)[number]
@@ -733,6 +735,15 @@ const lessons: readonly LessonDefinition[] = [
     status: 'available', path: '/learn/linked-lists/tail-insert', estimatedMinutes: 35,
     prerequisiteLessonIds: ['linked-lists-traversal', 'pointers-swap'],
     requiredChallengeIds: TAIL_INSERT_CHALLENGE_IDS,
+  },
+  {
+    id: 'linked-lists-removal', topicId: 'linked-lists', moduleNumber: 11, lessonNumber: 3, order: 43,
+    title: '鏈結串列的節點刪除', englishTitle: 'Linked Node Removal & Endpoint Updates',
+    description: '保存 next 並接回連結，更新首尾後才釋放節點，另可追蹤刪除全部相同值。',
+    concepts: ['prev 與 cur 走訪', '首尾與唯一節點刪除', '接回連結再釋放', '找不到目標與連續命中'],
+    status: 'available', path: '/learn/linked-lists/removal', estimatedMinutes: 35,
+    prerequisiteLessonIds: ['linked-lists-tail-insert'],
+    requiredChallengeIds: LIST_REMOVAL_CHALLENGE_IDS,
   },
 ]
 

@@ -134,7 +134,7 @@ it('stores independent challenges and supports keyboard selection', () => {
   fireEvent.keyDown(screen.getByRole('tab', { name: /整筆向左搬移/ }), { key: 'ArrowRight' }); solve('5 8 1')
   fireEvent.keyDown(screen.getByRole('tab', { name: /刪除成功/ }), { key: 'End' }); solve('0 0 0')
   expect(screen.getByLabelText('本單元學習進度')).toHaveTextContent('單元完成')
-  expect(getCourseProgress(loadProgress())).toMatchObject({ totalLessons: 42, totalChallenges: 126, completedChallenges: 3 })
+  expect(getCourseProgress(loadProgress())).toMatchObject({ totalLessons: 43, totalChallenges: 129, completedChallenges: 3 })
 })
 
 it('synchronizes cross-tab settings and clears playback and answers without rewriting storage', () => {

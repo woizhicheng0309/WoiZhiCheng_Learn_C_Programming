@@ -34,6 +34,7 @@ const routeTitles: Record<string, string> = {
   '/learn/memory/reallocation': `realloc 容量調整與失敗處理｜${SITE_TITLE}`,
   '/learn/memory/ownership': `記憶體所有權、借用與釋放｜${SITE_TITLE}`,
   '/learn/files/reading': `檔案開啟與 fgets 讀取｜${SITE_TITLE}`,
+  '/learn/linked-lists/removal': `鏈結串列的節點刪除｜${SITE_TITLE}`,
   '/learn/linked-lists/tail-insert': `鏈結串列的尾端插入｜${SITE_TITLE}`,
   '/learn/linked-lists/traversal': `單向鏈結串列：節點與走訪｜${SITE_TITLE}`,
   '/learn/projects/sorted-records': `動態清單排序與區間查詢｜${SITE_TITLE}`,
